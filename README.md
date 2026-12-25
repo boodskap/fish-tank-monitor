@@ -78,6 +78,7 @@ About **₹2,800** for one monitor, before delivery. The prices come from Indian
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Resistors 4.7 kΩ and 1 kΩ | 5 (est.) |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| Wall screws with plugs: 2 pan head of 4 mm, 2 countersunk of 3.5 mm | 20 (est.) |
 | About 90 g of PETG or ASA filament | 90 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, small nylon cable ties, epoxy, a spoon or two of aquarium sand | 170 (est.) |
 
@@ -99,7 +100,7 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 | `tube_cap_print_2.stl` | 2 |
 
 > [!NOTE]
-> **Files from before 25 December 2026, 22:40 India time:** print the case, the pack shell and the pack cover again. The old pack had no holes for the cover's screws, and its latch was weak. The new ones held a simulated 20 N pull with a factor of 2.4 or more (PETG at 40 °C). That is an estimate, not a test of a printed case.
+> **Files from before 25 December 2026, 23:00 India time:** print the case, the pack shell and the pack cover again. In the older ones the holes for the cover's screws were missing or too shallow, and the latch was weak or may not have let go. In a simulation (PETG at 40 °C) the new case held a 20 N pull at the lid with a factor of about 8 on four wall screws, and the new pack held 20 N with a factor of 2.3 or more. These are estimates, not tests of printed parts. Print one pack first and try the latch.
 
 [`fish_tank_monitor_plate.3mf`](hardware/fish_tank_monitor_plate.3mf) holds the parts together, and [`fish_tank_monitor.step`](hardware/fish_tank_monitor.step) is for changing them in a CAD program.
 
@@ -131,6 +132,46 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 **The float switch has to be closed while the float is up.** Check it with a meter. If it is the other way round, take off the ring at the end of the stem, turn the float over, and put the ring back.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above, the two loose resistors and the buzzer board. The radio boards are the same bought ones, and the program does not change. Soldering by hand as in the wiring diagram remains the other way to build it.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+| In [`hardware/pcb`](hardware/pcb) | What it is |
+|---|---|
+| `fish_tank_monitor.kicad_pro` | The design, for KiCad 9 |
+| [`fish_tank_monitor_gerbers.zip`](hardware/pcb/fabrication/fish_tank_monitor_gerbers.zip) | What the board maker needs |
+| [`..._parts_list.csv`](hardware/pcb/fabrication/fish_tank_monitor_parts_list.csv), [`..._placement.csv`](hardware/pcb/fabrication/fish_tank_monitor_placement.csv) | Parts and their places. Shop part numbers are left empty, because we could not check them |
+| [`..._schematic.pdf`](hardware/pcb/fabrication/fish_tank_monitor_schematic.pdf), [`..._assembly_drawing.pdf`](hardware/pcb/fabrication/fish_tank_monitor_assembly_drawing.pdf) | For whoever reviews or builds it |
+
+**To order:** 2 layers, 1.6 mm thick, lead-free finish. The maker can fit the small flat parts. The sockets, the buzzer and the two radio boards are soldered by hand.
+
+**What is different from the hand wiring:** the LoRa board lies beside the XIAO and not on it, and its D0 pin is not connected. So **you do not cut the D0 pin for this board**. A small transistor protects the XIAO if the battery is plugged in the wrong way round, and another one drives the buzzer.
+
+| Plug | What goes in |
+|---|---|
+| BATTERY, 2 pins, 2.0 mm (JST PH) | The spring contacts in the case, + and − as marked |
+| PROBE, 3 pins, 2.5 mm (JST XH) | Probe: red to 3V, yellow to D, black to G |
+| FLOAT, 2 pins, 2.5 mm (JST XH) | Float switch, either way round |
+
+**Putting it together**
+
+1. Solder the small parts if the maker has not, then the sockets and the buzzer, with its + at the mark.
+2. Solder a short, stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with the wires through the two inner holes, + to +. Check that the wires touch nothing else, solder the 14 pins and the two wires, and cut them to 2 mm or less.
+3. Solder two rows of 7 pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB first, without the battery, and load the program.
+6. Unplug USB. Fix the case with its four wall screws. Bring in the cables, crimp their plugs on inside the case, and put a cable tie round each just inside the wall. Fix the board on its three posts with **M2 × 5 mm screws**. Longer ones can come through the floor.
+7. Check the battery's polarity with a meter, and plug it in without USB.
+
+The sizes of the XIAO and the LoRa board come from Seeed's own board files. **Not confirmed:** the height of the LoRa board's sockets (8.5 mm assumed), the thickness of both boards, the buzzer's pin spacing (7.6 mm) and the pin order of the SS8550 transistor (1 base, 2 emitter, 3 collector). Measure or look them up before you order.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -155,8 +196,8 @@ First load the firmware and try everything on the table.
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Bring in both cables. Put a cable tie round each one just inside the wall, so that it cannot be pulled out.
-3. Stick in the buzzer board with foam tape, facing up toward the slots in the lid.
-4. Cut the XIAO's D0 pin and check it with a meter, [as described above](#wiring). Then solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
+3. Cut the XIAO's D0 pin and check it with a meter, [as described above](#wiring). Then solder everything as in the wiring diagram, and insulate every joint. Leave the boards outside the case for now.
+4. Fix the case beside the tank, as described under "On the tank". The two screws at the ends lie under the electronics, so they go in first. Then stick in the radio, and stick the buzzer board onto two of the round posts with foam tape, facing up toward the slots in the lid. Keep the antenna flat along a side wall. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 
@@ -175,7 +216,7 @@ First load the firmware and try everything on the table.
 1. Hang the clip on the rim and turn the nylon screw with two fingers, with a scrap of cured silicone between it and the glass. The water should be at least 2 cm below the rim, so that the clip stays dry. A tank with a frame round its rim or a close lid needs a notch or another clip.
 2. Slide the glass tube so that the probe's end is well under water and the open end stays about 3 cm above the rim. Keep it away from the heater and the filter's outlet.
 3. Slide the pipe so that the middle of the float is at the lowest level you accept. In this clip that is about 5 cm below the rim or deeper.
-4. Fix the case beside the tank with mounting tape or two screws, away from splashes and never above the water. "FISH TANK" reads upright when the cables leave downward. **Let the cables hang in a loop that is lower than the case,** so that water drips off instead of running in.
+4. The case belongs beside the tank, away from splashes and never above the water. Fix it with **four screws**: two pan head ones of 4 mm behind the pack, and two countersunk ones of 3.5 mm at the ends of the electronics bay. With the two behind the pack alone, a pull at the lid can crack the floor. Strong mounting tape over the whole back also works on a smooth surface. "FISH TANK" reads upright when the cables leave downward. **Let the cables hang in a loop that is lower than the case,** so that water drips off instead of running in.
 5. Put the pack in: tabs first, then press the other end down until it clicks. The monitor beeps once.
 
 Test it: hold the float down for half an hour, or set `alarm_delay_min` to 1 for the test.
@@ -254,8 +295,8 @@ The monitor watches nothing while the pack is out. A second pack avoids that gap
 
 This repository is a start for a company that wants to take it further.
 
-- **Untested so far:** every print and fit, the wiring, the range, the battery life, the seals, and how closely the reading follows the water.
-- **Improve:** one moulded, sealed probe that joins temperature and level; a splash-proof case with a cable gland; a clip for framed tanks; a circuit board in place of hand wiring; a level sensor with no moving part; a button to silence it during a water change.
+- **Untested so far:** every print and fit, the wiring, the circuit board, the range, the battery life, the seals, and how closely the reading follows the water.
+- **Improve:** one moulded, sealed probe that joins temperature and level; a splash-proof case with a cable gland; a clip for framed tanks; one circuit board with its own certified radio module in place of the two bought boards; a level sensor with no moving part; a button to silence it during a water change.
 - **Look at:** tests of the wetted parts with fish, shrimps and plants over weeks, also in salt water; equipment type approval for the radio in India (WPC); BIS registration for the lithium cell (IS 16046); a splash rating for the case (IEC 60529).
 
 ## In this repository
@@ -265,6 +306,7 @@ This repository is a start for a company that wants to take it further.
 | [`firmware/fish_tank_monitor`](firmware/fish_tank_monitor) | The program. `fish_tank_monitor.ino` and `tank_logic.h` are about fish tanks. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware/pcb`](hardware/pcb) | The [circuit board](#circuit-board) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
