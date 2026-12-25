@@ -1,0 +1,12 @@
+partdown 3
+part "Drinking water pipe" {
+  bought
+  designation "CPVC drinking water pipe, 1/2 inch, 15.9 mm outside, cut to {long:mm} mm"
+  material "CPVC" (density: 1550 kg/m3)
+  color "#e7dcae"
+  param long = 60 mm in 50..200 mm "Length"
+  sketch plan on xy { ring = circle(d: 15.9 mm) - circle(d: 12.4 mm) }
+  wall = extrude(plan, long)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame mouth = place(origin: [0, 0, long], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Nylon screw" {
+  bought
+  designation "Nylon M6 x 20 mm screw"
+  material "Nylon" (density: 1140 kg/m3)
+  color "#f6f3ea"
+  // Head outside, pressing toward the glass; drawn for 8 mm glass
+  sketch head_plan on xy(-10 mm) { head = ngon(6, across: 10 mm) }
+  head = extrude(head_plan, 4 mm)
+  sketch rod_plan on xy(-6 mm) { rod = circle(d: 6 mm) }
+  rod = extrude(rod_plan, 20 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,54 @@
+partdown 3
+part "Rim clip" {
+  material "PETG"
+  color "#e08a5b"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "ASA"
+  // The tank's rim is z 0, and the glass's inner face y 0, with the water at y above 0.
+  // why: nothing printed goes into the water, so this part ends above it
+  param gap = 14 mm in 8..22 mm "Thickest glass that fits"
+  param below = 12 mm in 6..14 mm "Reach below the rim, inside"
+  let leg = 8 mm
+  let post_x = 15 mm
+  let middle_y = 18 mm
+  // why: level with the bridge, so that the clip prints upside down with no supports
+  let top = 6 mm
+
+  // Bridge that rests on the rim
+  sketch bridge_plan on xy { bridge = rect(48 mm, gap + leg + 5 mm, center: [0, (5 mm - gap - leg) / 2]) }
+  bridge = extrude(bridge_plan, 6 mm)
+  // Leg outside the tank, which carries the screw
+  sketch leg_plan on xy(6 mm) { outer = rect(48 mm, leg, center: [0, 0 mm - gap - leg / 2]) }
+  outer_leg = extrude(leg_plan, 38 mm, down: true)
+  // Two posts inside the tank, with a gap between them for the cable ties
+  sketch posts_plan on xy(0 mm - below) { posts = repeat(rect(18 mm, 13.5 mm), at: [[0 mm - post_x, 6.75 mm], [post_x, 6.75 mm]]) }
+  posts = extrude(posts_plan, below + top)
+  // Grooves that hold a tube of 12 to 20 mm upright
+  sketch grooves_plan on xy(top) {
+    left_v = polygon([[0 mm - post_x, 6.7 mm], [12 mm - post_x, 18.7 mm], [-12 mm - post_x, 18.7 mm]])
+    right_v = polygon([[post_x, 6.7 mm], [post_x + 12 mm, 18.7 mm], [post_x - 12 mm, 18.7 mm]])
+  }
+  grooves = cut(grooves_plan, depth: below + top)
+  // Ways for the cable ties that go round the tubes
+  sketch ties_plan on yz(30 mm) {
+    low = rect(2.4 mm, 5 mm, center: [3.4 mm, -7 mm])
+    high = rect(2.4 mm, 5 mm, center: [3.4 mm, 1 mm])
+  }
+  tie_windows = cut(ties_plan, depth: 60 mm)
+
+  // Hole for a nylon M6 screw, with a pocket that keeps its nut from turning
+  sketch screw_plan on xz(60 mm) { hole = circle(d: 6.6 mm, center: [0, -20 mm]) }
+  screw_hole = cut(screw_plan, depth: 61 mm - gap)
+  sketch nut_plan on xz(gap + 5.4 mm) { pocket = ngon(6, across: 10.4 mm, center: [0, -20 mm]) }
+  nut_pocket = cut(nut_plan, depth: 5.4 mm)
+  // Softer edges where hands and fish nets pass
+  soft = chamfer(edges(outer_leg.end, outer_leg.front), 2 mm)
+  // Slots for a cable tie that holds both cables on their way out
+  sketch cable_plan on bridge.top { slots = repeat(rect(2.4 mm, 5 mm), at: [[-6 mm, -9 mm], [6 mm, -9 mm]]) }
+  cable_slots = cut(cable_plan, depth: 6 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame tube_seat = place(origin: [post_x, middle_y, 0], z: [0, 0, 1])
+  frame screw_seat = place(origin: [0, 0 mm - gap - leg, -20 mm], z: [0, 1, 0])
+  frame print_bed = place(bridge.top, at: [0, -5 mm])
+}

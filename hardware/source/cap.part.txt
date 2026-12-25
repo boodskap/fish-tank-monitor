@@ -1,0 +1,22 @@
+partdown 3
+part "Tube cap" {
+  material "PETG"
+  color "#e08a5b"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "ASA"
+  // rough: a tube with a rim is wider at its mouth. Measure it.
+  param tube_d = 16 mm in 12..22 mm "Tube at its mouth"
+  param play = 0.5 mm in 0.2..1 mm "Play round the tube"
+  let bore = tube_d + play
+  // Keeps splashes out of the glass tube and the pipe
+  sketch plan on xy { disc = circle(d: bore + 4 mm) }
+  body = extrude(plan, 10 mm)
+  sketch bore_plan on body.bottom { mouth = circle(d: bore) }
+  socket = cut(bore_plan, depth: 8 mm)
+  soft = chamfer(edges(body.top, body.sides), 0.8 mm)
+  // Slot that the cable slips into from the side
+  sketch slot_plan on xy(10 mm) { way = slot(from: [0, 0], to: [20 mm, 0], width: 4.4 mm) }
+  cable_slot = cut(slot_plan, depth: 10 mm)
+  frame seat = place(origin: [0, 0, 8 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, 10 mm], z: [0, 0, 1])
+}

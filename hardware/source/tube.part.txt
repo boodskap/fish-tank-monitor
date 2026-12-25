@@ -1,0 +1,17 @@
+partdown 3
+part "Glass test tube" {
+  bought
+  designation "Borosilicate test tube without rim, 16 x 150 mm"
+  material "Borosilicate glass" (density: 2230 kg/m3)
+  color "#a9d3dc"
+  param d = 16 mm in 12..20 mm "Diameter"
+  param long = 150 mm in 100..200 mm "Length"
+  param above = 32 mm in 20..60 mm "Above the rim"
+  // rough: wall of 1.2 mm is the usual one
+  let r = d / 2
+  sketch half on xz { half = path([0, 0], arc([r, r], center: [0, r], way: ccw), line([r, long]), line([r - 1.2 mm, long]), line([r - 1.2 mm, r]), arc([0, 1.2 mm], center: [0, r], way: cw)) }
+  glass = revolve(half, axis: y)
+  frame rim_level = place(origin: [0, 0, long - above], z: [0, 0, 1])
+  frame mouth = place(origin: [0, 0, long], z: [0, 0, 1])
+  frame probe_seat = place(origin: [0, 0, 29 mm], z: [0, 0, 1])
+}

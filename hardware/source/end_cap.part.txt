@@ -1,0 +1,15 @@
+partdown 3
+part "Pipe end cap" {
+  bought
+  designation "CPVC end cap, 1/2 inch, drilled 9 mm in the middle"
+  material "CPVC" (density: 1550 kg/m3)
+  color "#ddd09b"
+  // rough: outside sizes differ between makers
+  sketch plan on xy(-3.5 mm) { disc = circle(d: 21 mm) }
+  body = extrude(plan, 16 mm)
+  sketch socket_plan on body.top { bore = circle(d: 16 mm) }
+  socket = cut(socket_plan, depth: 12.5 mm)
+  outlet_hole = hole(body.bottom, at: [0, 0], d: 9 mm)
+  frame pipe_end = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame outlet = place(origin: [0, 0, -3.5 mm], z: [0, 0, 1])
+}

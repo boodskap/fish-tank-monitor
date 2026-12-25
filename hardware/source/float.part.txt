@@ -1,0 +1,18 @@
+partdown 3
+part "Float switch" {
+  bought
+  designation "Vertical float switch, all polypropylene, M10 thread, reed contact"
+  material "Polypropylene" (density: 900 kg/m3)
+  color "#f3f4f2"
+  // rough: sellers' sizes differ, and few state them. The thread is drawn as a plain rod of its inner size.
+  sketch stem_plan on xy(-36 mm) { stem = circle(d: 8.4 mm) }
+  stem = extrude(stem_plan, 46 mm)
+  sketch flange_plan on xy(-3 mm) { flange = circle(d: 14 mm) }
+  flange = extrude(flange_plan, 3 mm)
+  sketch float_plan on xy(-32 mm) { float = circle(d: 23 mm) - circle(d: 8 mm) }
+  float = extrude(float_plan, 23 mm)
+  soft = fillet(edges(float.top + float.bottom, float.sides, convex), 3 mm)
+  sketch stop_plan on xy(-36 mm) { stop = circle(d: 11 mm) }
+  stop = extrude(stop_plan, 2 mm)
+  frame thread_top = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Nylon nut" {
+  bought
+  designation "Nylon M6 nut"
+  material "Nylon" (density: 1140 kg/m3)
+  color "#f6f3ea"
+  sketch nut_plan on xy(2.8 mm) { nut = ngon(6, across: 10 mm) - circle(d: 6.1 mm) }
+  nut = extrude(nut_plan, 5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
