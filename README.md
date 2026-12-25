@@ -98,6 +98,9 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 | `rim_clip.stl` | 1. Fits glass up to about 13 mm thick |
 | `tube_cap_print_2.stl` | 2 |
 
+> [!NOTE]
+> **Files from before 25 December 2026, 22:45 India time:** print the case, the pack shell and the pack cover again. The old pack had no holes for the cover's screws, and its latch was weak. The new ones held a simulated 20 N pull with a factor of 2.4 or more (PETG at 40 °C). That is an estimate, not a test of a printed case.
+
 [`fish_tank_monitor_plate.3mf`](hardware/fish_tank_monitor_plate.3mf) holds the parts together, and [`fish_tank_monitor.step`](hardware/fish_tank_monitor.step) is for changing them in a CAD program.
 
 ## Wiring
