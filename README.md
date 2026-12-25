@@ -118,6 +118,12 @@ There is also a [PDF to print](docs/wiring_diagram.pdf).
 | Buzzer board VCC, GND | 3V3, GND |
 | Buzzer board I/O | D6 |
 
+> [!IMPORTANT]
+> **Cut the XIAO's D0 pin before you join the two boards.** By Seeed's board files, the radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. Pressing that button would cut off the temperature reading.
+> 1. D0 is the first pin on the left with the USB socket at the top. Cut it flush with its black strip, so that it cannot enter the radio board. If the strip is not soldered yet, pull that one pin out of it instead.
+> 2. Join the boards. With no battery, no USB and nothing else wired to D0, measure between D0 and 3V3. The meter must not show about 10 kΩ. If it does, the pin still touches the radio board.
+> 3. Then solder the probe's yellow wire and the 4.7 kΩ resistor to D0 on the XIAO itself.
+
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
 **The float switch has to be closed while the float is up.** Check it with a meter. If it is the other way round, take off the ring at the end of the stem, turn the float over, and put the ring back.
@@ -147,7 +153,7 @@ First load the firmware and try everything on the table.
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Bring in both cables. Put a cable tie round each one just inside the wall, so that it cannot be pulled out.
 3. Stick in the buzzer board with foam tape, facing up toward the slots in the lid.
-4. Solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
+4. Cut the XIAO's D0 pin and check it with a meter, [as described above](#wiring). Then solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 
