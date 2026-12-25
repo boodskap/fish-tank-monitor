@@ -1,0 +1,516 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "clip": "blue",
+  "cap_*": "blue",
+  "pack": "white",
+  "cover": "teal",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "buzzer": "board",
+  "tube": "#a9d6dc",
+  "pipe": "cream",
+  "end_cap": "cream",
+  "float": "pvc",
+  "screw": "pvc",
+  "nut": "pvc",
+  "probe": "steel"
+ },
+ "exploded": {
+  "rows": [
+   "lid",
+   [
+    "radio",
+    "buzzer"
+   ],
+   "pack",
+   [
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "case",
+   [
+    "cap_1",
+    "cap_2"
+   ],
+   [
+    "tube",
+    "pipe"
+   ],
+   [
+    "probe",
+    "end_cap"
+   ],
+   "float",
+   "clip",
+   [
+    "screw",
+    "nut"
+   ]
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "buzzer": [
+    "Buzzer board",
+    "active, 3.3 to 5 V"
+   ],
+   "pack": [
+    "Pack shell",
+    "printed, snaps out"
+   ],
+   "cell": [
+    "LiPo cell",
+    "103450, 1800 mAh"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "cap_1": [
+    "Caps",
+    "printed, two alike"
+   ],
+   "tube": [
+    "Glass test tube",
+    "borosilicate, 16 × 150 mm"
+   ],
+   "pipe": [
+    "Drinking-water pipe",
+    "CPVC, ½ inch, 60 mm"
+   ],
+   "probe": [
+    "Temperature probe",
+    "DS18B20, stays dry"
+   ],
+   "end_cap": [
+    "End cap",
+    "CPVC, drilled 9 mm"
+   ],
+   "float": [
+    "Float switch",
+    "all polypropylene"
+   ],
+   "clip": [
+    "Rim clip",
+    "printed"
+   ],
+   "screw": [
+    "Clip screw and nut",
+    "nylon, M6 × 20 mm"
+   ]
+  }
+ },
+ "cutaway": {
+  "cut": [
+   "case",
+   "lid",
+   "pack",
+   "cover",
+   "tube",
+   "pipe",
+   "end_cap",
+   "cap_*",
+   "tank_*",
+   "gravel",
+   "water",
+   "sand"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": -63,
+   "remove": "-"
+  },
+  "view": [
+   0.05,
+   -1,
+   0.22
+  ],
+  "scene": [
+   {
+    "name": "cupboard",
+    "box": [
+     104,
+     12,
+     190
+    ],
+    "at": [
+     -128,
+     -36,
+     78
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "tank_back",
+    "box": [
+     132,
+     8,
+     146
+    ],
+    "at": [
+     6,
+     -41,
+     45
+    ],
+    "look": "#c3dfe0"
+   },
+   {
+    "name": "tank_side",
+    "box": [
+     8,
+     55,
+     146
+    ],
+    "at": [
+     -56,
+     -72.5,
+     45
+    ],
+    "look": "#c3dfe0"
+   },
+   {
+    "name": "tank_floor",
+    "box": [
+     124,
+     55,
+     8
+    ],
+    "at": [
+     10,
+     -72.5,
+     -24
+    ],
+    "look": "#c3dfe0"
+   },
+   {
+    "name": "gravel",
+    "box": [
+     124,
+     40,
+     10
+    ],
+    "at": [
+     10,
+     -65,
+     -15
+    ],
+    "look": "#cdb88e"
+   },
+   {
+    "name": "water",
+    "box": [
+     124,
+     40,
+     106
+    ],
+    "at": [
+     10,
+     -65,
+     43
+    ],
+    "look": "#8fc3e0",
+    "round": 0.1,
+    "holes": [
+     {
+      "at": [
+       -15,
+       -63,
+       82
+      ],
+      "radius": 8,
+      "length": 150
+     },
+     {
+      "at": [
+       -15,
+       -63,
+       6
+      ],
+      "radius": 6.2,
+      "length": 8
+     },
+     {
+      "at": [
+       15,
+       -63,
+       118
+      ],
+      "radius": 7.9,
+      "length": 60
+     },
+     {
+      "at": [
+       15,
+       -63,
+       92.5
+      ],
+      "radius": 10.4,
+      "length": 16
+     }
+    ]
+   },
+   {
+    "name": "sand",
+    "cylinder": [
+     6.8,
+     50
+    ],
+    "axis": "z",
+    "at": [
+     -15,
+     -63,
+     27
+    ],
+    "look": "#e2cf9c"
+   },
+   {
+    "name": "cable_a1",
+    "cylinder": [
+     1.8,
+     18
+    ],
+    "axis": "z",
+    "at": [
+     -15,
+     -63,
+     155.0
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_a2",
+    "cylinder": [
+     1.8,
+     58.6
+    ],
+    "axis": "x",
+    "at": [
+     -42.5,
+     -63,
+     164
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_ay",
+    "cylinder": [
+     1.8,
+     15.6
+    ],
+    "axis": "y",
+    "at": [
+     -70,
+     -57,
+     164
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_a3",
+    "cylinder": [
+     1.8,
+     155.6
+    ],
+    "axis": "z",
+    "at": [
+     -70,
+     -51,
+     88.0
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_a4",
+    "cylinder": [
+     1.8,
+     51.6
+    ],
+    "axis": "x",
+    "at": [
+     -94.0,
+     -51,
+     12
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_a5",
+    "cylinder": [
+     1.8,
+     44
+    ],
+    "axis": "z",
+    "at": [
+     -118,
+     -51,
+     34.0
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_b1",
+    "cylinder": [
+     1.8,
+     26
+    ],
+    "axis": "z",
+    "at": [
+     15,
+     -63,
+     159.0
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_b2",
+    "cylinder": [
+     1.8,
+     93.6
+    ],
+    "axis": "x",
+    "at": [
+     -30.0,
+     -63,
+     172
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_by",
+    "cylinder": [
+     1.8,
+     15.6
+    ],
+    "axis": "y",
+    "at": [
+     -75,
+     -57,
+     172
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_b3",
+    "cylinder": [
+     1.8,
+     155.6
+    ],
+    "axis": "z",
+    "at": [
+     -75,
+     -51,
+     96.0
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_b4",
+    "cylinder": [
+     1.8,
+     31.6
+    ],
+    "axis": "x",
+    "at": [
+     -89.0,
+     -51,
+     20
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_b5",
+    "cylinder": [
+     1.8,
+     36
+    ],
+    "axis": "z",
+    "at": [
+     -103,
+     -51,
+     38.0
+    ],
+    "look": "black"
+   }
+  ],
+  "labels": {
+   "cell": [
+    "LiPo cell",
+    "snaps out to charge",
+    "l"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the readings",
+    "l"
+   ],
+   "buzzer": [
+    "Buzzer",
+    "beeps by itself",
+    "l"
+   ],
+   "case": [
+    "Printed case",
+    "beside the tank",
+    "l"
+   ],
+   "cable_a4": [
+    "Cables",
+    "in a loop, so water drips off",
+    "l"
+   ],
+   "clip": [
+    "Rim clip",
+    "stays above the water",
+    "r"
+   ],
+   "tube": [
+    "Glass test tube",
+    "keeps the probe dry",
+    "r"
+   ],
+   "pipe": [
+    "Drinking-water pipe",
+    "slide it to set the level",
+    "r"
+   ],
+   "float": [
+    "Float switch",
+    "warns when water is low",
+    "r"
+   ],
+   "probe": [
+    "Temperature probe",
+    "in dry sand",
+    "r"
+   ],
+   "water": [
+    "Water",
+    "2 cm or more below the rim",
+    "r"
+   ],
+   "tank_back": [
+    "Tank glass",
+    "up to about 13 mm",
+    "r"
+   ]
+  }
+ }
+}

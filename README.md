@@ -18,6 +18,14 @@ A battery monitor for a home aquarium that you can print and build yourself. It 
 
 It does not measure oxygen, pH or ammonia, and it switches nothing on or off.
 
+## How it fits together
+
+![Cutaway of the fish tank monitor: the glass tube and the float hang in the water from the clip on the tank's rim, and the case is beside the tank](docs/images/cutaway.png)
+
+![Exploded view of the fish tank monitor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified.
+
 ## What touches the water
 
 | Part | Material |
