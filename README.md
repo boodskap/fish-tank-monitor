@@ -4,6 +4,10 @@ A battery monitor for a home aquarium that you can print and build yourself. It 
 
 ![How the glass tube and the float hang on the tank's rim, with the case beside the tank](docs/images/on_the_tank.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a first prototype and a proof of concept. The program compiles and its logic is tested on a computer, but nothing has been printed, wired, put in water or tried with fish yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -136,9 +140,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#fish-tank-monitor).
 
 The board replaces the wiring above, the two loose resistors and the buzzer board. The radio boards are the same bought ones, and the program does not change. Soldering by hand as in the wiring diagram remains the other way to build it.
 
